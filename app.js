@@ -11,10 +11,10 @@
   var I18N = {
     ar: {
       title: 'الشغل في الشمس',
-      lede: 'الحرارة مش رقم واحد. الرطوبة بتمنع العرق يبرّد، والشمس بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة من جوه. المقياس الصح هو WBGT، والحدود منشورة كدورة شغل وراحة. الأداة بتحسب اليوم ساعة بساعة وبتقولك الساعات الآمنة فعليًا.',
-      hours: 'ساعات شغل آمنة في اليوم',
+      lede: 'الحرارة مش رقم واحد. الرطوبة بتمنع العرق يبرّد، والشمس بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة من جوه. المقياس الصح هو WBGT، والحدود منشورة كدورة شغل وراحة. الأداة بتحسب اليوم ساعة بساعة وبتقولك كام ساعة شغل مقدّرة في النموذج.',
+      hours: 'ساعات شغل مقدّرة في النموذج',
       ofday: 'من ١٣ ساعة نهار',
-      worst: 'أخطر ساعة',
+      worst: 'أعلى WBGT في اليوم',
       rest: 'راحة من الساعة',
       curve: 'اليوم ساعة بساعة',
       curvecap: 'الخط الأحمر هو حد الشغل المتواصل لنوع الشغل ده. اللي فوقه محتاج راحة، واللي فوقه بدرجة كاملة راحة ١٠٠٪.',
@@ -26,11 +26,12 @@
       limitsList: [
         'جو نموذجي لشهر: حرارة عظمى وصغرى ورطوبة متوسطة من جداول مناخية عامة، مش نشرة جوية ليوم معيّن.',
         'WBGT محسوب بصيغ تقريبية معروفة: البصلة الرطبة (Stull) وحرارة الكرة (Hunter-Minyard) — أقل دقة من جهاز WBGT حقيقي.',
-        'حدود الشغل من جداول ISO 7243/ACGIH للعامل المتأقلم: خفيف ٣٠°، متوسط ٢٦°، شاق ٢٣°، وكل ٢٥٪ راحة بتشتري ٠٫٥°.',
+        'حدود الشغل المتواصل من جداول ISO 7243/ACGIH للعامل المتأقلم: خفيف ٣٠°، متوسط ٢٦°، شاق ٢٣°. أما إن كل ٢٥٪ راحة بتشتري ٠٫٥° فده تبسيط في الموديل، مش جدول منشور مطابق.',
         'مفيش تفصيل للملابس ولا للرياح ولا للظل ولا للتبريد بالرش، ومفيش ظروف صحية فردية.',
         'اليوم من ٦ الصبح لـ٦ المغرب بس، ومفيش شغل ليلي ولا ورديات متداخلة.',
         'الهدف مقارنة أشهر ومدن وأنواع شغل، مش قرار طبي ولا حساب تعويض.'
       ],
+      warn: 'تنبيه: ده تقدير نموذجي من شهر مناخي عام وعامل متأقلم وقاعدة راحة مبسّطة — مش قرار سلامة في موقع حقيقي. القرار الميداني محتاج قياس WBGT في المكان نفسه وتقييم الشغل والملابس والظروف الشخصية.',
       foot: 'مشروع مفتوح المصدر · الكود على GitHub · رخصة MIT',
       lang: 'English',
       months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
@@ -44,17 +45,17 @@
         var unsafe = s.unsafeHours;
         var range = '';
         if (unsafe.length) {
-          range = ' من ' + unsafe[0] + ':00 لـ' + (unsafe[unsafe.length - 1] + 1) + ':00 مفيش دقيقة شغل آمنة من غير راحة كاملة.';
+          range = ' من ' + unsafe[0] + ':00 لـ' + (unsafe[unsafe.length - 1] + 1) + ':00 النموذج مابيديش ولا دقيقة شغل من غير راحة كاملة.';
         }
         return 'اليوم كله <b><bdi dir="ltr">13</bdi></b> ساعة نهار، منها <b><bdi dir="ltr">' + s.workHours.toFixed(1) + '</bdi></b> شغل فعلي. أخطر ساعة <b><bdi dir="ltr">' + s.worst.hour + ':00</bdi></b> بـ WBGT <b><bdi dir="ltr">' + s.worst.wbgt.toFixed(1) + '°</bdi></b>، يعني راحة <b><bdi dir="ltr">' + Math.round(s.worst.rest * 100) + '%</bdi></b> من الساعة.' + range;
       }
     },
     en: {
       title: 'work in the sun',
-      lede: 'Heat is not one number. Humidity stops sweat from cooling you, direct sun adds a radiant load, and hard work makes its own heat. The measure is WBGT, and the limits are published as a work/rest cycle. This walks the day hour by hour and counts the hours you can really work.',
-      hours: 'safe working hours in the day',
+      lede: 'Heat is not one number. Humidity stops sweat from cooling you, direct sun adds a radiant load, and hard work makes its own heat. The measure is WBGT, and the limits are published as a work/rest cycle. This walks the day hour by hour and counts the working hours this model gives.',
+      hours: 'modeled working hours in this example',
       ofday: 'out of a 13-hour day',
-      worst: 'worst hour',
+      worst: 'highest WBGT of the day',
       rest: 'rest out of the hour',
       curve: 'the day, hour by hour',
       curvecap: 'The red line is the continuous-work limit for this kind of work. Above it you need rest; a full degree above it is all rest.',
@@ -66,11 +67,12 @@
       limitsList: [
         'A typical month: daily maximum and minimum and a mean humidity from general climate tables, not a forecast for one day.',
         'WBGT is computed from well-known approximations: wet bulb (Stull) and globe temperature (Hunter-Minyard), which is less precise than a real WBGT meter.',
-        'Work limits follow ISO 7243 / ACGIH tables for an acclimatised worker: 30 C light, 26 C moderate, 23 C heavy, and each 25% of rest buys 0.5 C.',
+        'Continuous-work limits follow ISO 7243 / ACGIH tables for an acclimatised worker: 30 C light, 26 C moderate, 23 C heavy. The rule that each 25% of rest buys 0.5 C is a simplification in this model, not a matching published table.',
         'No clothing detail, no wind, no shade, no spray cooling, and no individual health conditions.',
         'The day runs 6:00 to 18:00 only, with no night work and no overlapping shifts.',
         'The point is comparing months, cities and kinds of work, not a medical decision or a compensation calculation.'
       ],
+      warn: 'Warning: this is a modelled estimate from a typical climate month, an acclimatised worker and a simplified rest rule. It is not a site safety decision. A field decision needs WBGT measured on site, plus an assessment of the work, the clothing and the individual.',
       foot: 'Open source · code on GitHub · MIT licence',
       lang: 'العربية',
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -84,7 +86,7 @@
         var unsafe = s.unsafeHours;
         var range = '';
         if (unsafe.length) {
-          range = ' From ' + unsafe[0] + ':00 to ' + (unsafe[unsafe.length - 1] + 1) + ':00 there is no safe minute without full rest.';
+          range = ' From ' + unsafe[0] + ':00 to ' + (unsafe[unsafe.length - 1] + 1) + ':00 the model gives no working minute without full rest.';
         }
         return 'The day is <b><bdi dir="ltr">13</bdi></b> hours long and only <b><bdi dir="ltr">' + s.workHours.toFixed(1) + '</bdi></b> of them are real work. The worst hour is <b><bdi dir="ltr">' + s.worst.hour + ':00</bdi></b> at WBGT <b><bdi dir="ltr">' + s.worst.wbgt.toFixed(1) + '</bdi></b>, which needs <b><bdi dir="ltr">' + Math.round(s.worst.rest * 100) + '%</bdi></b> of the hour as rest.' + range;
       }
@@ -341,6 +343,7 @@
     $('lang').textContent = T.lang;
     $('t-title').textContent = T.title;
     $('t-lede').textContent = T.lede;
+    $('t-warn').textContent = T.warn;
     $('t-hours').textContent = T.hours;
     $('t-ofday').textContent = T.ofday;
     $('t-worst').textContent = T.worst;
