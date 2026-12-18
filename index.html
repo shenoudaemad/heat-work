@@ -53,6 +53,8 @@ th{color:var(--dim);font-size:12px;font-weight:600}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.hot td{color:var(--acc)}
 .limits ul{margin:0;padding-inline-start:18px;color:var(--dim);font-size:13px}
+.warn{background:#2a1a16;border:1px solid #6b3a2e;border-radius:12px;padding:12px 15px;margin:0 0 16px;
+  color:#f3d9c9;font-size:13.5px;line-height:1.6}
 .limits li{margin-bottom:5px}
 footer{margin-top:22px;color:var(--dim);font-size:12.5px;text-align:center}
 footer a{color:var(--acc2)}
@@ -64,19 +66,21 @@ footer a{color:var(--acc2)}
   <header>
     <div>
       <h1>heat-work <span>·</span> <span id="t-title">الشغل في الشمس</span></h1>
-      <p class="lede" id="t-lede">الحرارة مش رقم واحد. الرطوبة بتمنع العرق يبرّد، والشمس بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة من جوه. المقياس الصح هو WBGT، والحدود منشورة كدورة شغل وراحة. الأداة بتحسب اليوم ساعة بساعة وبتقولك الساعات الآمنة فعليًا.</p>
+      <p class="lede" id="t-lede">الحرارة مش رقم واحد. الرطوبة بتمنع العرق يبرّد، والشمس بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة من جوه. المقياس الصح هو WBGT، والحدود منشورة كدورة شغل وراحة. الأداة بتحسب اليوم ساعة بساعة وبتقولك كام ساعة شغل مقدّرة في النموذج.</p>
     </div>
     <button id="lang">English</button>
   </header>
 
+  <div class="warn" id="t-warn">تنبيه: ده تقدير نموذجي من شهر مناخي عام وعامل متأقلم وقاعدة راحة مبسّطة — مش قرار سلامة في موقع حقيقي. القرار الميداني محتاج قياس WBGT في المكان نفسه وتقييم الشغل والملابس والظروف الشخصية.</div>
+
   <div class="grid">
     <div class="verdict">
       <div class="stat hours">
-        <div class="k" id="t-hours">ساعات شغل آمنة في اليوم</div>
+        <div class="k" id="t-hours">ساعات شغل مقدّرة في النموذج</div>
         <div class="v"><span id="v-hours">–</span><small id="t-ofday">من ١٣ ساعة نهار</small></div>
       </div>
       <div class="stat worst">
-        <div class="k" id="t-worst">أخطر ساعة</div>
+        <div class="k" id="t-worst">أعلى WBGT في اليوم</div>
         <div class="v"><span id="v-worst">–</span><small id="t-rest">راحة من الساعة</small></div>
       </div>
     </div>
