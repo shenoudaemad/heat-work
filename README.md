@@ -1,8 +1,12 @@
 # heat-work · الشغل في الشمس
 
-**الحرارة مش رقم واحد: الرطوبة بتمنع العرق يبرّد، والشمس بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة من جوه. الأداة بتحسب WBGT لليوم كله ساعة بساعة، وتقولك الساعات اللي ينفع تشتغل فيها فعلًا وإيه الراحة اللي لازم تاخدها.**
+> **تنبيه — اقرأه الأول:** ده تقدير نموذجي محسوب من شهر مناخي عام، لعامل متأقلم، بقاعدة راحة مبسّطة. **مش قرار سلامة في موقع حقيقي.** القرار الميداني محتاج قياس WBGT في المكان نفسه، وتقييم الشغل والملابس والظروف الشخصية، والقواعد المعمول بها في بلدك.
+>
+> **Warning — read this first:** this is a modelled estimate built from a typical climate month, an acclimatised worker and a simplified rest rule. **It is not a site safety decision.** A field decision needs WBGT measured on site, an assessment of the work, the clothing and the individual, and the rules that apply where you are.
 
-**Heat is not one number: humidity stops sweat from cooling you, direct sun adds a radiant load, and hard work makes its own heat. This walks a working day hour by hour in WBGT and says how many hours are really workable and what rest the rest of the day needs.**
+**الحرارة مش رقم واحد: الرطوبة بتمنع العرق يبرّد، والشمس بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة من جوه. الأداة بتحسب WBGT لليوم كله ساعة بساعة، وتقولك كام ساعة شغل مقدّرة في النموذج وإيه الراحة اللي بيحسبها.**
+
+**Heat is not one number: humidity stops sweat from cooling you, direct sun adds a radiant load, and hard work makes its own heat. This walks a working day hour by hour in WBGT and says how many working hours this model gives and what rest it assigns to the rest of the day.**
 
 جرّبها في ٣٠ ثانية: <https://shenoudaemad.github.io/heat-work/>
 
@@ -12,9 +16,9 @@ Try it in 30 seconds: <https://shenoudaemad.github.io/heat-work/?lang=en>
 
 ## المشكلة · The problem
 
-يوم يوليو في القاهرة: ٣٥ درجة في الظل. لكن اللي بيحدد إذا كان حد يقدر يشتغل في الشمس مش الحرارة لوحدها — الرطوبة بتقلل تبريد العرق، والشمس المباشرة بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة داخلية. المقياس اللي بيجمع التلاتة هو WBGT، والحدود المنشورة (ISO 7243 و ACGIH) بتدي دورة شغل وراحة لكل نوع شغل. النتيجة على أرض الواقع: شغل متوسط في القاهرة في يوليو بيسيب **٦٫١ ساعة شغل آمنة من ١٣**، ومن ١٢ الضهر لـ٦ المغرب مفيش دقيقة آمنة من غير راحة كاملة.
+يوم يوليو في القاهرة: ٣٥ درجة في الظل. لكن اللي بيحدد إذا كان حد يقدر يشتغل في الشمس مش الحرارة لوحدها — الرطوبة بتقلل تبريد العرق، والشمس المباشرة بتحمّل الجسم حرارة إشعاعية، والشغل الشاق بيولّد حرارة داخلية. المقياس اللي بيجمع التلاتة هو WBGT، والحدود المنشورة (ISO 7243 و ACGIH) بتدي دورة شغل وراحة لكل نوع شغل. النتيجة في النموذج: شغل متوسط في القاهرة في يوليو بيسيب **٦٫١ ساعة شغل من ١٣**، ومن ١٢ الضهر لـ٦ المغرب النموذج مابيديش ولا دقيقة شغل من غير راحة كاملة.
 
-A July day in Cairo: 35 °C in the shade. What decides whether someone can work in the sun is not the temperature alone — humidity cuts sweat cooling, direct sun adds a radiant load, and hard work makes its own heat. WBGT is the measure that combines the three, and the published limits (ISO 7243, ACGIH) give a work/rest cycle for each kind of work. On the ground: moderate work in Cairo in July leaves **6.1 safe working hours out of 13**, and from noon to 6 pm there is no safe minute without full rest.
+A July day in Cairo: 35 °C in the shade. What decides whether someone can work in the sun is not the temperature alone — humidity cuts sweat cooling, direct sun adds a radiant load, and hard work makes its own heat. WBGT is the measure that combines the three, and the published limits (ISO 7243, ACGIH) give a work/rest cycle for each kind of work. In the model: moderate work in Cairo in July leaves **6.1 working hours out of 13**, and from noon to 6 pm it gives no working minute without full rest.
 
 ## الموديل · The model
 
@@ -22,17 +26,17 @@ A July day in Cairo: 35 °C in the shade. What decides whether someone can work 
 - الشمس: موضع الشمس بمعادلات NOAA، وإشعاع سماوي صافي بمعادلة جوية بسيطة.
 - WBGT = ٠٫٧ × البصلة الرطبة + ٠٫٢ × حرارة الكرة + ٠٫١ × حرارة الهوا. البصلة الرطبة بصيغة Stull، وحرارة الكرة بصيغة Hunter-Minyard.
 - حد الشغل المتواصل للعامل المتأقلم: ٣٠° للشغل الخفيف، ٢٦° للمتوسط، ٢٣° للشاق، وكل ٢٥٪ راحة بتشتري ٠٫٥° زيادة.
-- ساعات الشغل الآمنة = مجموع (١ − نسبة الراحة) على اليوم من ٦ لـ٦.
+- ساعات الشغل المقدّرة = مجموع (١ − نسبة الراحة) على اليوم من ٦ لـ٦.
 
 - The day: the month's maximum and minimum, a daily curve, and humidity derived from a fixed dew point.
 - The sun: NOAA solar position and a simple clear-sky irradiance model.
 - WBGT = 0.7 × wet bulb + 0.2 × globe + 0.1 × dry bulb, with the Stull wet-bulb formula and the Hunter-Minyard globe formula.
 - Continuous-work limits for an acclimatised worker: 30 °C light, 26 °C moderate, 23 °C heavy, and each 25% of rest buys 0.5 °C.
-- Safe hours = the sum of (1 − rest share) over the 6 am to 6 pm day.
+- Modeled hours = the sum of (1 − rest share) over the 6 am to 6 pm day.
 
 ## أرقام محسوبة · Computed numbers
 
-| الحالة · Case | ساعات آمنة · Safe hours | أخطر ساعة · Worst hour | WBGT |
+| الحالة · Case | ساعات مقدّرة · Modeled hours | أعلى WBGT · Highest WBGT | WBGT |
 | --- | --- | --- | --- |
 | القاهرة، يوليو، شغل خفيف · Cairo, light | ١٣٫٠ من ١٣ | ٣ م | ٢٨٫٦ |
 | القاهرة، يوليو، شغل متوسط · Cairo, moderate | ٦٫١ | ٣ م | ٢٨٫٦ |
@@ -66,14 +70,14 @@ python3 verify.py     # فحوصات الموديل
 
 - جو نموذجي للشهر من جداول مناخية عامة، مش نشرة جوية ليوم معيّن.
 - WBGT بصيغ تقريبية معروفة، أقل دقة من جهاز WBGT حقيقي.
-- حدود الشغل من جداول ISO 7243 / ACGIH للعامل المتأقلم، ومفيش تفصيل للملابس ولا للرياح ولا للظل ولا للرش.
+- حدود الشغل المتواصل من جداول ISO 7243 / ACGIH للعامل المتأقلم. أما إن كل ٢٥٪ راحة بتشتري ٠٫٥° فده **تبسيط في الموديل، مش جدول منشور مطابق**، ومفيش تفصيل للملابس ولا للرياح ولا للظل ولا للرش.
 - مفيش ظروف صحية فردية ولا عمر ولا وزن ولا تأقلم جزئي.
 - اليوم من ٦ لـ٦ بس، ومفيش شغل ليلي ولا ورديات متداخلة.
 - الهدف مقارنة أشهر ومدن وأنواع شغل، مش قرار طبي ولا حساب تعويض.
 
 - A typical month from general climate tables, not a forecast for one day.
 - WBGT from well-known approximations, less precise than a real WBGT meter.
-- Limits from ISO 7243 / ACGIH tables for an acclimatised worker, with no clothing, wind, shade or spray detail.
+- Continuous-work limits from ISO 7243 / ACGIH tables for an acclimatised worker. The rule that each 25% of rest buys 0.5 C is **a simplification in this model, not a matching published table**, and there is no clothing, wind, shade or spray detail.
 - No individual health conditions, age, weight or partial acclimatisation.
 - The day is 6 am to 6 pm only, with no night work and no overlapping shifts.
 - The point is comparing months, cities and kinds of work, not a medical decision or a compensation calculation.
